@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CropGuard AI — Disease Detection Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <div>
+          <span class="logo-title">CropGuard AI</span>
+          <span class="logo-sub">Gemini-Powered Disease Detection</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="live-badge" id="liveBadge">
+          <span class="pulse-dot"></span> SYSTEM READY
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- ── STEP 1: INPUT SECTION ── -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>Detect Crop Diseases in Seconds</h1>
+        <p>Upload a leaf photo or wait for ESP32-CAM live stream. Our AI will analyze it instantly.</p>
+      </div>
+
+      <div class="card upload-main">
+        <div class="image-preview-wrap">
+          <img id="leafImage" src="placeholder.svg" alt="Preview" />
+          <div class="loader-overlay" id="loader">
+            <div class="spinner"></div>
+            <span>AI is Analyzing...</span>
+          </div>
+        </div>
+
+        <div class="upload-controls">
+          <label class="upload-btn-secondary" for="fileInput">
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            <span>📁 Select Image</span>
+          </label>
+          <button class="btn-primary" id="uploadBtn" onclick="manualUpload()">🔍 Analyse Leaf</button>
+        </div>
+        <div class="status-msg" id="uploadStatus"></div>
+      </div>
+    </section>
+
+    <!-- ── STEP 2: RESULT SECTION (Hidden until analysis) ── -->
+    <section class="result-section hidden" id="resultContainer">
+      <div class="section-title">
+        <span class="title-icon">🔬</span>
+        <h2>Analysis Result</h2>
+      </div>
+
+      <div class="card result-card">
+        <div class="result-header">
+          <div class="disease-meta">
+            <h3 id="diseaseName">Tomato Late Blight</h3>
+            <span class="badge" id="diseaseSeverity">Critical</span>
+          </div>
+          <div class="conf-box">
+            <span class="conf-label">Confidence</span>
+            <span class="conf-value" id="confValue">98%</span>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-label">🦠 Cause</div>
+            <p id="causeText">Fungal pathogen Phytophthora infestans.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-label">💊 Suggested Treatment</div>
+            <p id="treatmentText">Apply Mancozeb or Chlorothalonil fungicide immediately.</p>
+          </div>
+          <div class="info-card full-width">
+            <div class="info-label">🌱 Recommended Fertilizer / Pesticide</div>
+            <p id="fertText">Potassium-rich fertilizer to boost plant immunity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STEP 3: HISTORY ── -->
+    <section class="history-section">
+      <div class="section-title">
+        <span class="title-icon">🗂️</span>
+        <h2>Recent History</h2>
+      </div>
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table id="historyTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Preview</th>
+                <th>Disease</th>
+                <th>Severity</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="4" class="no-data">No history yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>CropGuard AI &nbsp;|&nbsp; Gemini 2.0 Flash &nbsp;|&nbsp; IoT Smart Farming</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
